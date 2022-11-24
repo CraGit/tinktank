@@ -6,6 +6,8 @@ import Section from "../components/Section";
 import { useRouter } from "next/router";
 import Gallery from "../components/Gallery";
 import FaqList from "../components/FaqList";
+import ContactForm from "../components/ContactForm";
+import Footer from "../components/Footer";
 
 export default function Home({ home }) {
   const {
@@ -41,7 +43,7 @@ export default function Home({ home }) {
   const router = useRouter();
 
   return (
-    <div className="scroll-smooth" id="home">
+    <div id="home">
       <Hero
         background={heroPozadina}
         title={heroNaslov}
@@ -166,7 +168,7 @@ export default function Home({ home }) {
 
                 <a
                   className="flex items-center mt-auto text-white bg-gray-400 border-0 py-2 px-4 w-full focus:outline-none hover:bg-gray-500 rounded"
-                  href="#kontakt"
+                  href="#contact"
                 >
                   {router.locale === "en" ? "Book" : "Rezerviraj"}
                   <svg
@@ -215,7 +217,7 @@ export default function Home({ home }) {
 
                 <a
                   className="flex items-center mt-auto text-white bg-gray-400 border-0 py-2 px-4 w-full focus:outline-none hover:bg-gray-500 rounded"
-                  href="#kontvexiakt"
+                  href="#contact"
                 >
                   {router.locale === "en" ? "Book" : "Rezerviraj"}
                   <svg
@@ -271,7 +273,7 @@ export default function Home({ home }) {
 
                 <a
                   className="flex items-center mt-auto text-white bg-red-700 border-0 py-2 px-4 w-full focus:outline-none hover:bg-red-800 rounded"
-                  href="#kontakt"
+                  href="#contact"
                 >
                   {router.locale === "en" ? "Book" : "Rezerviraj"}
                   <svg
@@ -323,7 +325,7 @@ export default function Home({ home }) {
 
                 <a
                   className="flex items-center mt-auto text-white bg-gray-400 border-0 py-2 px-4 w-full focus:outline-none hover:bg-gray-500 rounded"
-                  href="#kontakt"
+                  href="#contact"
                 >
                   {router.locale === "en" ? "Book" : "Rezerviraj"}
                   <svg
@@ -360,21 +362,28 @@ export default function Home({ home }) {
       <Section naslov={faqNaslov}>
         <FaqList faqList={faqPitanjeOdgovori} />
       </Section>
+      {/* CONTACT FOrM */}
+      <Section id="contact">
+        <ContactForm />
+      </Section>
       {/* LOCATION */}
-      <div className="google-map-code relative flex">
+      <div className="google-map-code relative s">
         <iframe
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2893.532987743639!2d16.459192529927282!3d43.51207710280941!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13355e17e477fba5%3A0x525df4b17da1aa9a!2zVnJhbsSNacSHZXZhIHVsLiA2LCAyMTAwMCwgU3BsaXQ!5e0!3m2!1sen!2shr!4v1669144458001!5m2!1sen!2shr"
           style={{ border: 0, width: "100%", height: "450px" }}
           allowFullScreen=""
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"
-          className="absolute"
+
         ></iframe>
         {/* <div className=" text-lg bg-white/80 p-4 md:p-8 rounded-lg m-16 md:m-0 md:mr-16 z-20 md:w-1/4 left-0 bottom-0">
           <h2>Tink Tank - Coworking</h2>
           <p className="leading-6">Vrančićeva 6, Split</p>
         </div> */}
       </div>
+
+      {/* FOOTER */}
+      <Footer />
     </div>
   );
 }
