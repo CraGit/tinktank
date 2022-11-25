@@ -133,7 +133,7 @@ const Footer = () => {
               </span> */}
 
               <span>
-                <Link href="/contact" className="underline decoration-dotted">
+                <Link href="/#contact" className="underline decoration-dotted">
                   {router.locale === "en"
                     ? "Send us a message"
                     : "Pošaljite nam poruku"}

@@ -162,9 +162,16 @@ export default function Header() {
 
           {/* MOBILNI MENU */}
           <nav id="mobile-menu" aria-label="Mobile Menu" role="navigation">
+            {mobileNavOpened && (
+              <div
+                className="fixed inset-0 z-40 bg-black/50 lg:hidden"
+                onClick={() => setMobileNavOpened(false)}
+              ></div>
+            )}
+
             <ul
               onClick={toggleMobileNav}
-              className={`bg-red-700 text-white flex flex-col text-3xl tracking-wider fixed top-0 left-0 w-full h-full z-50 justify-center items-end pr-4 space-y-1 translate-x-full ${
+              className={`bg-red-700/90 text-white flex flex-col text-3xl tracking-wider fixed top-0 right-0 w-[75vw] h-full z-50 justify-center items-end pr-4 space-y-1 translate-x-full ${
                 !mobileNavOpened
                   ? "opacity-0"
                   : "opacity-100 -translate-x-0 ease-in-out"
