@@ -43,7 +43,7 @@ class MyDocument extends Document {
           <meta name="msapplication-TileColor" content="#da532c" />
           <meta name="theme-color" content="#ffffff" />
         </Head>
-        <body className="selection:text-red-900 selection:bg-zuta">
+        <body className="selection:text-red-900 selection:bg-zuta scroll-smooth">
           <Main />
           <NextScript />
           {/* Google Tag Manager (noscript) */}

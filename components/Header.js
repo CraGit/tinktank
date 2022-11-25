@@ -11,7 +11,7 @@ export default function Header() {
   const active = "";
 
   return (
-    <header className="sticky top-0 z-50 bg-white/70">
+    <header className="sticky top-0 z-50 bg-white/90">
       <div className="flex  items-center justify-between h-16 mx-auto max-w-screen-2xl sm:px-6 lg:px-8">
         <div className="flex items-center w-full">
           <Link
@@ -54,12 +54,12 @@ export default function Header() {
 
         <div className="flex justify-end flex-shrink-0">
           <nav
-            className="hidden lg:tracking-wide lg:text-xs lg:space-x-4 lg:flex lg:items-center"
+            className="hidden lg:tracking-wide lg:text-xs lg:space-x-4 lg:flex lg:items-center "
             aria-label="Desktop Menu"
             role="navigation"
           >
             <Link
-              className={`block h-16 leading-[4rem] border-b-4 border-transparent hover:text-red-700 ${
+              className={`block h-16  border-b-4 border-transparent hover:text-red-700 leading-[4rem] ${
                 active ? "text-red-700" : ""
               }`}
               href="/"
@@ -67,7 +67,7 @@ export default function Header() {
               {router.locale === "en" ? "home" : "početna"}
             </Link>
             <Link
-              className={`block h-16 leading-[4rem] border-b-4 border-transparent hover:text-red-700 ${
+              className={`block h-16  border-b-4 border-transparent hover:text-red-700 leading-[4rem] ${
                 active ? "text-red-700" : ""
               }`}
               href="/#about"
@@ -76,7 +76,7 @@ export default function Header() {
             </Link>
 
             <Link
-              className={`block h-16 leading-[4rem] border-b-4 border-transparent hover:text-red-700 ${
+              className={`block h-16  border-b-4 border-transparent hover:text-red-700 leading-[4rem] ${
                 active ? "text-red-700" : ""
               }`}
               href="/#price"
@@ -84,23 +84,16 @@ export default function Header() {
               {router.locale === "en" ? "price" : "cijene"}
             </Link>
             <Link
-              className={`block h-16 leading-[4rem] border-b-4 border-transparent hover:text-red-700 ${
+              className={`block h-16  border-b-4 border-transparent hover:text-red-700 leading-[4rem] ${
                 active ? "text-red-700" : ""
               }`}
               href="/#photos"
             >
               {router.locale === "en" ? "photos" : "fotografije"}
             </Link>
+
             <Link
-              className={`block h-16 leading-[4rem] border-b-4 border-transparent hover:text-red-700 ${
-                active ? "text-red-700" : ""
-              }`}
-              href="/#location"
-            >
-              {router.locale === "en" ? "location" : "lokacija"}
-            </Link>
-            <Link
-              className={`block h-16 leading-[4rem] border-b-4 border-transparent hover:text-red-700 ${
+              className={`block h-16  border-b-4 border-transparent hover:text-red-700 leading-[4rem] ${
                 active ? "text-red-700" : ""
               }`}
               href="/#faq"
@@ -108,16 +101,24 @@ export default function Header() {
               {router.locale === "en" ? "faq" : "čpp"}
             </Link>
             <Link
-              className={`block h-16 leading-[4rem] border-b-4 border-transparent hover:text-red-700 ${
+              className={`block h-16  border-b-4 border-transparent hover:text-red-700 leading-[4rem] ${
                 active ? "text-red-700" : ""
               }`}
               href="/#contact"
             >
               {router.locale === "en" ? "contact" : "kontakt"}
             </Link>
+            <Link
+              className={`block h-16  border-b-4 border-transparent hover:text-red-700 leading-[4rem] ${
+                active ? "text-red-700" : ""
+              }`}
+              href="/#location"
+            >
+              {router.locale === "en" ? "location" : "lokacija"}
+            </Link>
 
             <Link
-              className={`block h-16 leading-[4rem] border-b-4 border-transparent hover:text-red-700 ${
+              className={`block h-16  border-b-4 border-transparent hover:text-red-700 leading-[4rem] ${
                 active ? "text-red-700" : ""
               }`}
               href="/blog"
@@ -163,7 +164,7 @@ export default function Header() {
           <nav id="mobile-menu" aria-label="Mobile Menu" role="navigation">
             <ul
               onClick={toggleMobileNav}
-              className={`bg-white flex flex-col text-3xl tracking-wider fixed top-0 left-0 w-full h-full z-50 justify-center items-center pr-4 space-y-1 translate-x-full ${
+              className={`bg-red-700 text-white flex flex-col text-3xl tracking-wider fixed top-0 left-0 w-full h-full z-50 justify-center items-end pr-4 space-y-1 translate-x-full ${
                 !mobileNavOpened
                   ? "opacity-0"
                   : "opacity-100 -translate-x-0 ease-in-out"
@@ -183,6 +184,75 @@ export default function Header() {
                   />
                 );
               })} */}
+              <Link
+                className={`block h-12   border-transparent hover:text-red-700 ${
+                  active ? "text-red-700" : ""
+                }`}
+                href="/"
+              >
+                {router.locale === "en" ? "home" : "početna"}
+              </Link>
+              <Link
+                className={`block h-12   border-transparent hover:text-red-700 ${
+                  active ? "text-red-700" : ""
+                }`}
+                href="/#about"
+              >
+                {router.locale === "en" ? "about" : "o nama"}
+              </Link>
+
+              <Link
+                className={`block h-12   border-transparent hover:text-red-700 ${
+                  active ? "text-red-700" : ""
+                }`}
+                href="/#price"
+              >
+                {router.locale === "en" ? "price" : "cijene"}
+              </Link>
+              <Link
+                className={`block h-12   border-transparent hover:text-red-700 ${
+                  active ? "text-red-700" : ""
+                }`}
+                href="/#photos"
+              >
+                {router.locale === "en" ? "photos" : "fotografije"}
+              </Link>
+
+              <Link
+                className={`block h-12   border-transparent hover:text-red-700 ${
+                  active ? "text-red-700" : ""
+                }`}
+                href="/#faq"
+              >
+                {router.locale === "en" ? "faq" : "čpp"}
+              </Link>
+              <Link
+                className={`block h-12   border-transparent hover:text-red-700 ${
+                  active ? "text-red-700" : ""
+                }`}
+                href="/#contact"
+              >
+                {router.locale === "en" ? "contact" : "kontakt"}
+              </Link>
+              <Link
+                className={`block h-12   border-transparent hover:text-red-700 ${
+                  active ? "text-red-700" : ""
+                }`}
+                href="/#location"
+              >
+                {router.locale === "en" ? "location" : "lokacija"}
+              </Link>
+              <Link
+                className={`block h-12   border-transparent hover:text-red-700 ${
+                  active ? "text-red-700" : ""
+                }`}
+                href="/blog"
+                locale={router.locale}
+              >
+                {router.locale === "en"
+                  ? "working in Croatia"
+                  : "rad u Hrvatskoj"}
+              </Link>
 
               <Lang />
             </ul>
