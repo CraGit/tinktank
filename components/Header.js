@@ -161,7 +161,7 @@ export default function Header() {
           </nav>
 
           {/* MOBILNI MENU */}
-          <nav id="mobile-menu" aria-label="Mobile Menu" role="navigation">
+          <nav id="mobile-menu" aria-label="Mobile Menu" role="navigation" className="overscroll-y-auto">
             {mobileNavOpened && (
               <div
                 className="fixed inset-0 z-40 bg-black/50 lg:hidden"

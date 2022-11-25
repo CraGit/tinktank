@@ -41,7 +41,7 @@ class MyDocument extends Document {
             color="#5bbad5"
           />
           <meta name="msapplication-TileColor" content="#da532c" />
-          <meta name="theme-color" content="#ffffff" />
+          <meta name="theme-color" content="#B70100" />
         </Head>
         <body className="selection:text-red-900 selection:bg-zuta scroll-smooth">
           <Main />
