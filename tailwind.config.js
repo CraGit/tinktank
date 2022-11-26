@@ -6,7 +6,7 @@ module.exports = {
   ],
   theme: {
     fontFamily: {
-      sans: ["Oswald", "sans-serif"],
+      sans: ["Nunito", "sans-serif"],
     },
   },
   plugins: [],
