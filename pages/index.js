@@ -11,6 +11,8 @@ import Footer from "../components/Footer";
 
 export default function Home({ home }) {
   const {
+    metaTitle,
+    metaDescription,
     heroNaslov,
     heroPozadina,
     heroBotunTekst,
@@ -45,8 +47,8 @@ export default function Home({ home }) {
   return (
     <div id="home">
       <Head>
-        <title>Tink Tank Coworking</title>
-        <meta name="description" content="Tink Tank Coworking in Split" />
+        <title>{metaTitle}</title>
+        <meta name="description" content={metaDescription} />
         {/* <link rel="icon" href="/favicon.ico" /> */}
       </Head>
       <Hero
