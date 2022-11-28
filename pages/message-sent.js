@@ -20,19 +20,20 @@ const MessageSent = () => {
         <meta property="og:description" content="Tink Tank Coworking" />
       </Head>
       <main className="my-16 md:mt-32">
-        <Section
-          podnaslov={router.locale === "en" ? "Thank you" : "Hvala vam"}
-          naslov={
-            router.locale === "en"
-              ? "Message has been sent successfully."
-              : "Poruka je uspješno poslana."
-          }
-          uvod={
-            router.locale === "en"
-              ? "We will get back to you as soon as possible."
-              : "Odgovorit ćemo vam u najkraćem mogućem roku."
-          }
-        />
+        <Section>
+          <div className="py-16">
+            <h1 className="text-center font-semibold text-2xl">
+              {router.locale === "en"
+                ? "Message Successfully Sent."
+                : "Poruka uspješno poslana."}
+            </h1>
+            <p className="text-center">
+              {router.locale === "en"
+                ? "We will get back to you as soon as possible."
+                : "Odgovorit ćemo Vam u najkraćem mogućem roku."}
+            </p>
+          </div>
+        </Section>
       </main>
     </div>
   );

@@ -117,7 +117,7 @@ export default function Header() {
               {router.locale === "en" ? "location" : "lokacija"}
             </Link>
 
-            <Link
+            {/* <Link
               className={`block h-16  border-b-4 border-transparent hover:text-red-700 leading-[4rem] ${
                 active ? "text-red-700" : ""
               }`}
@@ -127,7 +127,7 @@ export default function Header() {
               {router.locale === "en"
                 ? "working in Croatia"
                 : "rad u Hrvatskoj"}
-            </Link>
+            </Link> */}
 
             {/* {MENU_ITEMS.map((item) => {
               let active;
@@ -249,7 +249,7 @@ export default function Header() {
               >
                 {router.locale === "en" ? "location" : "lokacija"}
               </Link>
-              <Link
+              {/* <Link
                 className={`block h-12   border-transparent hover:text-red-700 ${
                   active ? "text-red-700" : ""
                 }`}
@@ -259,7 +259,7 @@ export default function Header() {
                 {router.locale === "en"
                   ? "working in Croatia"
                   : "rad u Hrvatskoj"}
-              </Link>
+              </Link> */}
 
               <Lang />
             </ul>

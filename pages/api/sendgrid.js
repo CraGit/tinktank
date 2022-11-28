@@ -5,7 +5,7 @@ sendgrid.setApiKey(process.env.SENDGRID_API_KEY);
 async function sendEmail(req, res) {
   try {
     await sendgrid.send({
-      to: "crashaw@gmail.com", // Your email where you'll receive emails
+      to: "info@tinktank.hr", // Your email where you'll receive emails
       from: "info@tinktank.hr", // your website email address here
       replyTo: req.body.email,
       subject: `Tink Tank - Upit s web stranice`,

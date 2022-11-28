@@ -388,9 +388,6 @@ export default function Home({ home }) {
           <p className="leading-6">Vrančićeva 6, Split</p>
         </div> */}
       </div>
-
-      {/* FOOTER */}
-      <Footer />
     </div>
   );
 }
