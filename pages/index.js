@@ -405,7 +405,7 @@ export async function getStaticProps({ locale }) {
   });
 
   return {
-    revalidate: 86400,
+    revalidate: 30,
     props: {
       home: home.items[0].fields,
     },
