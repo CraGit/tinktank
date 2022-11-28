@@ -40,6 +40,7 @@ export default function Home({ home }) {
     faqNaslov,
     faqPodnaslov,
     faqPitanjeOdgovori,
+    contactNaslov,
   } = home;
 
   const router = useRouter();
@@ -370,11 +371,11 @@ export default function Home({ home }) {
         <FaqList faqList={faqPitanjeOdgovori} />
       </Section>
       {/* CONTACT FOrM */}
-      <Section id="contact">
+      <Section id="contact" naslov={contactNaslov}>
         <ContactForm />
       </Section>
       {/* LOCATION */}
-      <div id="location" className="google-map-code relative s">
+      <div id="location" className="google-map-code relative flex scroll-mt-16">
         <iframe
           title="Tink Tank Location"
           src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2893.532987743639!2d16.459192529927282!3d43.51207710280941!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13355e17e477fba5%3A0x525df4b17da1aa9a!2zVnJhbsSNacSHZXZhIHVsLiA2LCAyMTAwMCwgU3BsaXQ!5e0!3m2!1sen!2shr!4v1669144458001!5m2!1sen!2shr"
