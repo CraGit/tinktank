@@ -1,0 +1,9 @@
+# *
+User-agent: *
+Allow: /
+
+# Host
+Host: https://tinktank.hr
+
+# Sitemaps
+Sitemap: https://tinktank.hr/sitemap.xml
