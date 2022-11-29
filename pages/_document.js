@@ -47,12 +47,12 @@ class MyDocument extends Document {
           <Main />
           <NextScript />
           {/* Google Tag Manager (noscript) */}
-          {/* <noscript
+          <noscript
             dangerouslySetInnerHTML={{
-              __html: `<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5MXXS8G"
+              __html: `<iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5LG38CK"
       height="0" width="0" style="display:none;visibility:hidden"></iframe>`,
             }}
-          /> */}
+          />
         </body>
       </Html>
     );

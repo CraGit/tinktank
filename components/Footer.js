@@ -111,7 +111,7 @@ const Footer = () => {
 
             <span>21000 Split</span>
 
-            <span>{router.locale === "en" ? "Croatia" : "Croazia"}</span>
+            <span>{router.locale === "en" ? "Croatia" : "Hrvatska"}</span>
             <span>OIB: 72132761689</span>
           </div>
 
