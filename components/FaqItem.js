@@ -5,7 +5,7 @@ const FaqItem = ({ pitanje, odgovor }) => {
     <>
       <details className="p-6 rounded-lg bg-gray-50 border-2 border-gray-100">
         <summary className="flex items-center justify-between cursor-pointer">
-          <h5 className=" text-gray-900">{pitanje}</h5>
+          <h5 className=" text-red-700">{pitanje}</h5>
 
           <span className="relative flex-shrink-0 ml-1.5 w-5 h-5 text-red-700">
             <svg

@@ -7,7 +7,7 @@ const Footer = () => {
   const router = useRouter();
   return (
     <footer className="-my-2 bg-white text-red-700">
-      <div className="max-w-screen-xl px-4 py-16 mx-auto space-y-12 sm:px-6 lg:px-8">
+      <div className="max-w-screen-xl px-4 pt-16 mx-auto space-y-12 sm:px-6 lg:px-8">
         <div className="items-center justify-between flex">
           {/* <span className="block w-32 h-10">
             <Link href="/" locale={router.local}>
@@ -103,10 +103,11 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 pt-12 border-t border-red-700 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-8 pt-12 border-t border-red-700 sm:grid-cols-2">
           <div className="flex flex-col mt-4 space-y-2 text-sm">
-            <p className="font-semibold">Tink Tank, vl. Martina Vukušić</p>
+            <p className="font-semibold">Tink Tank</p>
 
+            <span>vl. Martina Vukušić</span>
             <span>Vrančićeva 6</span>
 
             <span>21000 Split</span>
@@ -115,57 +116,58 @@ const Footer = () => {
             <span>OIB: 72132761689</span>
           </div>
 
-          <div className="flex flex-col mt-4 space-y-2 text-sm">
+          <div className="flex flex-col mt-4 space-y-2 text-sm items-end">
             <p className="font-semibold">
               {router.locale === "en" ? "Contact" : "Kontakt"}
             </p>
 
-            <p className="flex flex-col mt-4 space-y-2 text-sm">
-              {/* <span>
-                Tel.:
+            <p className="flex flex-col mt-4 space-y-2 text-sm items-end">
+              <span>
                 <a
                   className="underline decoration-dotted"
-                  href="tel:+385955159784"
+                  href="tel:+385994133136"
                 >
-                  +385 98 000 0000
+                  +385 99 413 3136
                 </a>
-              </span> */}
+              </span>
 
               <span>
-                <Link href="/#contact" className="underline decoration-dotted">
-                  {router.locale === "en"
-                    ? "Send us a message"
-                    : "Pošaljite nam poruku"}
-                </Link>
+                <a
+                  href="mailto:info@tinktank.hr"
+                  className="underline decoration-dotted"
+                >
+                  info@tinktank.hr
+                </a>
               </span>
             </p>
-          </div>
+            <div className="flex flex-col mt-4 space-y-2 text-sm items-end">
+              <p className="font-semibold">
+                {router.locale === "en" ? "Links" : "Linkovi"}
+              </p>
 
-          <div className="flex flex-col mt-4 space-y-2 text-sm">
-            <p className="font-semibold">
-              {router.locale === "en" ? "Links" : "Linkovi"}
-            </p>
-
-            <nav className="flex flex-col mt-4 space-y-2 text-sm">
-              <Link
-                href="/privacy-policy"
-                className="hover:opacity-75  underline decoration-dotted"
-              >
-                {router.locale === "en"
-                  ? "Privacy Policy"
-                  : "Informacije o privatnosti"}
-              </Link>
-              <Link
-                href="/terms-of-use"
-                className="hover:opacity-75 underline decoration-dotted"
-              >
-                {router.locale === "en" ? "Terms of Use" : "Uvjeti korištenja"}
-              </Link>
-            </nav>
+              <nav className="flex flex-col mt-4 space-y-2 text-sm items-end">
+                <Link
+                  href="/privacy-policy"
+                  className="hover:opacity-75  underline decoration-dotted"
+                >
+                  {router.locale === "en"
+                    ? "Privacy Policy"
+                    : "Pravila privatnosti"}
+                </Link>
+                <Link
+                  href="/terms-of-use"
+                  className="hover:opacity-75 underline decoration-dotted"
+                >
+                  {router.locale === "en"
+                    ? "Terms of Use"
+                    : "Uvjeti korištenja"}
+                </Link>
+              </nav>
+            </div>
           </div>
         </div>
 
-        <p className="text-xs">Tink Tank &copy; 2022</p>
+        <p className="text-xs font-semibold pb-2 sm:pb-4">Tink Tank &copy; 2022</p>
       </div>
     </footer>
   );

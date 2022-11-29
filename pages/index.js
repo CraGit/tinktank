@@ -57,6 +57,7 @@ export default function Home({ home }) {
         title={heroNaslov}
         botun={heroBotunTekst}
       />
+      {/* ABOUT */}
       <Section naslov={aboutSekcija} id="about">
         <div className="grid grid-cols-1 gap-y-8 lg:grid-cols-2 lg:items-center lg:gap-x-12">
           <div className="mx-auto max-w-lg text-center lg:mx-0 lg:text-left">
@@ -68,7 +69,7 @@ export default function Home({ home }) {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             {aboutTablica.map((item, index) => (
               <div
-                className="block rounded-xl border border-gray-100 p-4 shadow-sm hover:border-red-700 hover:ring-1 hover:ring-red-700 focus:outline-none focus:ring"
+                className="block rounded-xl border p-4 shadow-lg focus:outline-none focus:ring"
                 key={index}
               >
                 {/* <span className="inline-block rounded-lg bg-gray-50 p-3">
@@ -90,9 +91,11 @@ export default function Home({ home }) {
                   </svg>
                 </span> */}
 
-                <h2 className="mt-2 font-bold">{item.key}</h2>
+                <h2 className="mt-2 font-bold text-xl pb-2 text-black">
+                  {item.key}
+                </h2>
 
-                <p className="sm:mt-1 sm:block sm:text-sm sm:text-gray-600">
+                <p className="sm:mt-1 sm:block sm:text-sm sm:text-gray-500">
                   {item.value}
                 </p>
               </div>
@@ -100,9 +103,10 @@ export default function Home({ home }) {
           </div>
         </div>
       </Section>
+      {/* AMENITIES */}
 
-      <Section naslov="Amenities">
-        <div className="grid grid-cols-1 gap-y-8 md:grid-cols-3 lg:items-center lg:gap-x-12">
+      <Section naslov={router.locale === "en" ? "Amenities" : "Uključeno"}>
+        <div className="grid grid-cols-1 gap-y-4 md:grid-cols-3 border-red-700 border rounded-lg p-6 lg:items-center lg:gap-x-12 mb-8 shadow-lg">
           {aboutAmenities.map((item, index) => (
             <p key={index}>
               <span className="bg-zuta text-black w-4 h-4 mr-2 rounded-full inline-flex items-center justify-center">
@@ -124,6 +128,7 @@ export default function Home({ home }) {
         </div>
       </Section>
 
+      {/* TEKST NA SLICI */}
       <div className="min-h-[60vh] md:min-h-[60vh]  overflow-hidden relative flex flex-col md:flex-row items-center md:justify-end">
         <div className=" text-lg bg-white/80 p-4 md:p-8 rounded-lg m-16 md:m-0 md:mr-16 z-20 md:w-1/3">
           <h2 className="text-2xl uppercase mb-4">{aboutNaslovNaSlici}</h2>
@@ -139,6 +144,7 @@ export default function Home({ home }) {
           />
         </div>
       </div>
+
       {/* PRICE */}
       <Section naslov={router.locale === "en" ? "Price" : "Cijena"} id="price">
         <div className="container px-5 py-24 mx-auto">
@@ -365,14 +371,11 @@ export default function Home({ home }) {
       >
         <Gallery galerija={photosGalerija} prikazOpisa={true} />
       </Section>
+
       {/* FAQ
        */}
       <Section naslov={faqNaslov} id="faq">
         <FaqList faqList={faqPitanjeOdgovori} />
-      </Section>
-      {/* CONTACT FOrM */}
-      <Section id="contact" naslov={contactNaslov}>
-        <ContactForm />
       </Section>
       {/* LOCATION */}
       <div id="location" className="google-map-code relative flex scroll-mt-16">
@@ -382,13 +385,17 @@ export default function Home({ home }) {
           style={{ border: 0, width: "100%", height: "450px" }}
           allowFullScreen=""
           loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
+          referrerPolicy="no-referrer-when-downgradea"
         ></iframe>
         {/* <div className=" text-lg bg-white/80 p-4 md:p-8 rounded-lg m-16 md:m-0 md:mr-16 z-20 md:w-1/4 left-0 bottom-0">
           <h2>Tink Tank - Coworking</h2>
           <p className="leading-6">Vrančićeva 6, Split</p>
         </div> */}
       </div>
+      {/* CONTACT FOrM */}
+      <Section id="contact" naslov={contactNaslov}>
+        <ContactForm />
+      </Section>
     </div>
   );
 }
