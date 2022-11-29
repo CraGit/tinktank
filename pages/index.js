@@ -50,7 +50,7 @@ export default function Home({ home }) {
       <Head>
         <title>{metaTitle}</title>
         <meta name="description" content={metaDescription} />
-        {/* <link rel="icon" href="/favicon.ico" /> */}
+        <meta name="facebook-domain-verification" content="5os01j09gogxswq3fhovnrsce3vz4j" />
       </Head>
       <Hero
         background={heroPozadina}
@@ -147,7 +147,7 @@ export default function Home({ home }) {
 
       {/* PRICE */}
       <Section naslov={router.locale === "en" ? "Price" : "Cijena"} id="price">
-        <div className="container px-5 py-24 mx-auto">
+        <div className="container px-5 py-10 mx-auto">
           <div className="flex flex-wrap -m-4">
             <div className="p-4 xl:w-1/4 md:w-1/2 w-full">
               <div className="h-full p-6 rounded-lg border-2 border-gray-300 flex flex-col relative overflow-hidden">
