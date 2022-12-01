@@ -3,11 +3,11 @@ import Button from "./Button";
 export default function Hero({ background, title, botun }) {
   if (background.fields.file.contentType === "video/mp4") {
     return (
-      <div className="relative flex items-end justify-center h-[60vh] lg:h-screen overflow-hidden">
-        <div className="bg-red-700/40 w-full h-full absolute top-0 left-0 z-20 flex justify-center items-center">
-          <h1 className="text-white uppercase text-3xl sm:text-5xl text-center pb-9 font-bold">{title}</h1>
+      <div className="relative flex items-end justify-center h-[30vh] sm:h-screen overflow-hidden">
+        <div className="bg-red-700/30 w-full h-full absolute top-0 left-0 z-20 flex justify-center items-center">
+          <h1 className="text-white uppercase text-2xl sm:text-5xl text-center pb-9 font-bold">{title}</h1>
         </div>
-        <div className="relative z-30 p-5 mb-12 lg:mb-48">
+        <div className="relative z-30 p-5 mb-3 sm:mb-12 lg:mb-48">
           <Button link="#contact" text={botun} />
         </div>
         <video
@@ -15,7 +15,8 @@ export default function Hero({ background, title, botun }) {
           autoPlay
           loop
           muted
-          className="absolute z-10 w-auto min-w-full min-h-full max-w-none"
+          className="absolute z-10 h-full object-cover sm:w-full"
+          // className="w-auto min-w-full min-h-full max-w-none"
         />
       </div>
     );
