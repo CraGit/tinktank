@@ -69,7 +69,7 @@ export default function Home({ home }) {
             <p className="mt-4 text-gray-600">{aboutOpis}</p>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
             {aboutTablica.map((item, index) => (
               <div
                 className="block rounded-xl p-4 shadow-lg focus:outline-none focus:ring"
