@@ -26,7 +26,7 @@ export default function Header() {
               alt="logo"
             />
           </Link>
-
+          <div className="lg:hidden pr-2"><Lang /></div>
           <button
             type="button"
             className="p-2 lg:hidden"
@@ -92,8 +92,6 @@ export default function Header() {
               {router.locale === "en" ? "photos" : "fotografije"}
             </Link>
 
-          
-           
             <Link
               className={`uppercase font-semibold block h-16  border-b-4 border-transparent hover:text-red-700 leading-[4rem] ${
                 active ? "text-red-700" : ""
@@ -155,7 +153,12 @@ export default function Header() {
           </nav>
 
           {/* MOBILNI MENU */}
-          <nav id="mobile-menu" aria-label="Mobile Menu" role="navigation" className="overscroll-y-auto">
+          <nav
+            id="mobile-menu"
+            aria-label="Mobile Menu"
+            role="navigation"
+            className="overscroll-y-auto"
+          >
             {mobileNavOpened && (
               <div
                 className="fixed inset-0 z-40 bg-black/50 lg:hidden"
@@ -185,71 +188,81 @@ export default function Header() {
                   />
                 );
               })} */}
-              <Link
-                className={`uppercase font-bold text-xl block h-12   border-transparent hover:text-red-700 ${
-                  active ? "text-red-700" : ""
-                }`}
-                href="/"
-              >
-                {router.locale === "en" ? "home" : "početna"}
-              </Link>
-              <Link
-                className={`uppercase font-bold text-xl block h-12   border-transparent hover:text-red-700 ${
-                  active ? "text-red-700" : ""
-                }`}
-                href="/#about"
-              >
-                {router.locale === "en" ? "about" : "o nama"}
-              </Link>
+              <li>
+                <Link
+                  className={`uppercase font-bold text-xl block h-12   border-transparent hover:text-red-700 ${
+                    active ? "text-red-700" : ""
+                  }`}
+                  href="/"
+                >
+                  {router.locale === "en" ? "home" : "početna"}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  className={`uppercase font-bold text-xl block h-12   border-transparent hover:text-red-700 ${
+                    active ? "text-red-700" : ""
+                  }`}
+                  href="/#about"
+                >
+                  {router.locale === "en" ? "about" : "o nama"}
+                </Link>
+              </li>
 
-              <Link
-                className={`uppercase font-bold text-xl block h-12   border-transparent hover:text-red-700 ${
-                  active ? "text-red-700" : ""
-                }`}
-                href="/#price"
-              >
-                {router.locale === "en" ? "price" : "cijene"}
-              </Link>
-              <Link
-                className={`uppercase font-bold text-xl block h-12   border-transparent hover:text-red-700 ${
-                  active ? "text-red-700" : ""
-                }`}
-                href="/#photos"
-              >
-                {router.locale === "en" ? "photos" : "fotografije"}
-              </Link>
+              <li>
+                <Link
+                  className={`uppercase font-bold text-xl block h-12   border-transparent hover:text-red-700 ${
+                    active ? "text-red-700" : ""
+                  }`}
+                  href="/#price"
+                >
+                  {router.locale === "en" ? "price" : "cijene"}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  className={`uppercase font-bold text-xl block h-12   border-transparent hover:text-red-700 ${
+                    active ? "text-red-700" : ""
+                  }`}
+                  href="/#photos"
+                >
+                  {router.locale === "en" ? "photos" : "fotografije"}
+                </Link>
+              </li>
 
-            
-             
-              <Link
-                className={`uppercase font-bold text-xl block h-12   border-transparent hover:text-red-700 ${
-                  active ? "text-red-700" : ""
-                }`}
-                href="/#location"
-              >
-                {router.locale === "en" ? "location" : "lokacija"}
-              </Link>
-              <Link
-                className={`uppercase font-bold text-xl block h-12   border-transparent hover:text-red-700 ${
-                  active ? "text-red-700" : ""
-                }`}
-                href="/#contact"
-              >
-                {router.locale === "en" ? "contact" : "kontakt"}
-              </Link>
-              {/* <Link
-                className={`block h-12   border-transparent hover:text-red-700 ${
-                  active ? "text-red-700" : ""
-                }`}
-                href="/blog"
-                locale={router.locale}
-              >
-                {router.locale === "en"
-                  ? "working in Croatia"
-                  : "rad u Hrvatskoj"}
-              </Link> */}
-
-              <Lang />
+              <li>
+                <Link
+                  className={`uppercase font-bold text-xl block h-12   border-transparent hover:text-red-700 ${
+                    active ? "text-red-700" : ""
+                  }`}
+                  href="/#location"
+                >
+                  {router.locale === "en" ? "location" : "lokacija"}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  className={`uppercase font-bold text-xl block h-12   border-transparent hover:text-red-700 ${
+                    active ? "text-red-700" : ""
+                  }`}
+                  href="/#contact"
+                >
+                  {router.locale === "en" ? "contact" : "kontakt"}
+                </Link>
+              </li>
+              {/* <li>
+              {/*   <Link
+                  className={`block h-12   border-transparent hover:text-red-700 ${
+                    active ? "text-red-700" : ""
+                  }`}
+                  href="/blog"
+                  locale={router.locale}
+                >
+                  {router.locale === "en"
+                    ? "working in Croatia"
+                    : "rad u Hrvatskoj"}
+                </Link>
+              {/* </li> */}
             </ul>
           </nav>
         </div>
