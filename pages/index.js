@@ -78,8 +78,8 @@ export default function Home({ home }) {
                 <span className="inline-block rounded-lg  p-1 relative">
                   <Image
                     src={`/images/icons/services-${index + 1}.svg`}
-                    height="64"
-                    width="64"
+                    height="46"
+                    width="46"
                     alt="services icon"
                   />
                 </span>
