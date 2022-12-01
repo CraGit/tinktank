@@ -16,7 +16,6 @@ function MyApp({ Component, pageProps }) {
       `}
       </Script>
       <Component {...pageProps} />
-      <Footer />
     </Layout>
   );
 }

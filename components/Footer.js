@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 import { useRouter } from "next/router";
+import ContactBar from "./ContactBar";
 
 const Footer = () => {
   const router = useRouter();
@@ -167,8 +168,11 @@ const Footer = () => {
           </div>
         </div>
 
-        <p className="text-xs font-semibold pb-2 sm:pb-4">Tink Tank &copy; 2022</p>
+        <p className="text-xs font-semibold pb-2 sm:pb-4">
+          Tink Tank &copy; 2022
+        </p>
       </div>
+      <ContactBar />
     </footer>
   );
 };

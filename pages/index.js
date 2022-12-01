@@ -7,7 +7,6 @@ import { useRouter } from "next/router";
 import Gallery from "../components/Gallery";
 import FaqList from "../components/FaqList";
 import ContactForm from "../components/ContactForm";
-import Footer from "../components/Footer";
 
 export default function Home({ home }) {
   const {
