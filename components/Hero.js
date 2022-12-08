@@ -7,11 +7,11 @@ export default function Hero({ background, botun }) {
     return (
       <div className="w-full relative flex flex-col justify-around items-start md:items-center h-[55vh] sm:h-screen overflow-hidden">
         <div className="bg-black/25 w-full h-full absolute top-0 left-0 z-20 flex justify-center items-center"></div>
-        <div className="px-8 mt-16 md:mt-28 z-30">
+        <div className="px-8 mt-16 md:mt-28 z-30 md:text-center">
           <h1 className="text-white font-black text-4xl md:text-6xl">
             THE COZIEST <span className="text-red-700">COWORKING</span> SPACE
           </h1>
-          <p className="mt-6 text-white font-bold text-lg md:text-xl">
+          <p className="mt-6 text-white font-bold text-lg md:text-xl md:text-center">
             {router.locale === "en"
               ? "Send us an inquiry and secure your spot in our shared office now."
               : "Pošalji nam upit i osiguraj svoje mjesto u uredu"}
