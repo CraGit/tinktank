@@ -11,7 +11,7 @@ export default function Hero({ background, botun }) {
           <h1 className="text-white font-black text-4xl md:text-6xl">
             THE COZIEST <span className="text-red-700">COWORKING</span> SPACE
           </h1>
-          <p className="mt-6 text-white font-bold text-lg md:text-xl md:text-center">
+          <p className="mt-4 text-white font-bold text-lg md:text-xl md:text-center">
             {router.locale === "en"
               ? "Send us an inquiry and secure your spot in our shared office now."
               : "Pošalji nam upit i osiguraj svoje mjesto u uredu"}
