@@ -1,12 +1,15 @@
 import Header from "./Header";
 import Footer from "./Footer";
+import { useRouter } from "next/router";
 
 export default function Layout({ children }) {
+  const router = useRouter();
+
   return (
     <div>
-      <Header />
+      {router.pathname !== "/promo" && <Header />}
       {children}
-      <Footer />
+      {router.pathname !== "/promo" && <Footer />}
     </div>
   );
 }
