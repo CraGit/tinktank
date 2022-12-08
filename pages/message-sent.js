@@ -15,9 +15,9 @@ const MessageSent = () => {
         <meta name="robots" content="noindex"></meta>;
         <meta
           property="og:title"
-          content="Tink Tank Coworking | Message Successfully Sent"
+          content="TinkTank Coworking | Message Successfully Sent"
         />
-        <meta property="og:description" content="Tink Tank Coworking" />
+        <meta property="og:description" content="TinkTank Coworking" />
       </Head>
       <main className="my-16 md:mt-32">
         <Section>

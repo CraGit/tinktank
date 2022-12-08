@@ -8,7 +8,7 @@ async function sendEmail(req, res) {
       to: "info@tinktank.hr", // Your email where you'll receive emails
       from: "info@tinktank.hr", // your website email address here
       replyTo: req.body.email,
-      subject: `Tink Tank - Upit s web stranice`,
+      subject: `TinkTank - Upit s web stranice`,
       html: `Ime: <strong>${req.body.name}</strong><br/>
       Email: <strong>${req.body.email}</strong><br/>
       Mobitel: <strong>${req.body.phone}</strong><br/>
