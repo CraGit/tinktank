@@ -12,7 +12,6 @@ export default function Home({ home }) {
   const {
     metaTitle,
     metaDescription,
-    heroNaslov,
     heroPozadina,
     heroBotunTekst,
     aboutNaslov,
@@ -54,11 +53,7 @@ export default function Home({ home }) {
           content="5os01j09gogxswq3fhovnrsce3vz4j"
         />
       </Head>
-      <Hero
-        background={heroPozadina}
-        title={heroNaslov}
-        botun={heroBotunTekst}
-      />
+      <Hero background={heroPozadina} botun={heroBotunTekst} />
       {/* ABOUT*/}
       <Section naslov={aboutSekcija} id="about">
         <div className="grid grid-cols-1 gap-y-8  lg:items-center lg:gap-x-12">
