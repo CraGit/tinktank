@@ -106,7 +106,7 @@ const Footer = () => {
 
         <div className="grid grid-cols-2 gap-8 pt-12 border-t border-red-700 sm:grid-cols-2">
           <div className="flex flex-col mt-4 space-y-2 text-sm">
-            <p className="font-semibold">Tink Tank</p>
+            <p className="font-semibold">TinkTank</p>
 
             <span>vl. Martina Vukušić</span>
             <span>Vrančićeva 6</span>
@@ -169,7 +169,7 @@ const Footer = () => {
         </div>
 
         <p className="text-xs font-semibold pb-2 sm:pb-4">
-          Tink Tank &copy; 2022
+          TinkTank &copy; 2022
         </p>
       </div>
       <ContactBar />

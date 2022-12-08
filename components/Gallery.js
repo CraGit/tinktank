@@ -23,7 +23,7 @@ export default function Gallery({ galerija, prikazOpisa }) {
                 alt={
                   item.fields.description
                     ? item.fields.description
-                    : "Tink Tank Coworking"
+                    : "TinkTank Coworking"
                 }
                 placeholder="blur"
                 blurDataURL={`https:${item.fields.file.url}?fm=jpg&fl=progressive&w=20`}
