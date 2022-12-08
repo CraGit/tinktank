@@ -4,7 +4,7 @@ export default function Hero({ background, title, botun }) {
   if (background.fields.file.contentType === "video/mp4") {
     return (
       <div className="w-full relative flex flex-col justify-around items-center h-[55vh] sm:h-screen overflow-hidden">
-        <div className="bg-gray-500/40 w-full h-full absolute top-0 left-0 z-20 flex justify-center items-center">
+        <div className="bg-white/40 w-full h-full absolute top-0 left-0 z-20 flex justify-center items-center">
           {/* <h1 className="text-white uppercase text-2xl sm:text-5xl text-center pb-9 font-bold">
             {title}
           </h1> */}
@@ -15,10 +15,10 @@ export default function Hero({ background, title, botun }) {
           /> */}
         </div>
         <div className="px-8 mt-16 md:mt-28 z-30">
-          <h1 className="text-white font-bold text-4xl md:text-6xl">
+          <h1 className="text-black font-black text-4xl md:text-6xl">
             THE COZIEST <span className="text-red-700">COWORKING</span> SPACE
           </h1>
-          <p className="mt-8 text-white text-lg md:text-xl">
+          <p className="mt-8 text-black font-bold text-lg md:text-xl">
             Send us an inquiry and secure your spot in our shared office now.{" "}
           </p>
           {/* <div className="mt-16 space-y-2 lg:space-y-0 md:w-max sm:space-x-6">
