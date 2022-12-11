@@ -33,8 +33,8 @@ export default function Promo({ home, promo }) {
               <Link href="/">
                 <Image
                   src="/images/logo/logo.svg"
-                  width={300}
-                  height={200}
+                  width={200}
+                  height={100}
                   alt="TinkTank logo"
                 />
               </Link>
@@ -47,7 +47,7 @@ export default function Promo({ home, promo }) {
               /> */}
               {/* //insert video */}
               <video
-                className="lg:w-1/2 w-full lg:h-auto h-64 object-cover object-center rounded"
+                className="lg:w-1/2 w-full h-auto object-cover object-center rounded"
                 src={video.fields.file.url}
                 autoPlay
                 loop
