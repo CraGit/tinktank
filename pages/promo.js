@@ -7,7 +7,6 @@ import { useRouter } from "next/router";
 import Image from "next/image";
 import Amenities from "../components/Amenities";
 export default function Promo({ home, promo }) {
-  console.log(home);
   const { aboutAmenities } = home;
   const {
     metaNaslov,
