@@ -9,8 +9,15 @@ import Amenities from "../components/Amenities";
 export default function Promo({ home, promo }) {
   console.log(home);
   const { aboutAmenities } = home;
-  const { metaNaslov, metaDescription, naslov, podnaslov, video, cijena } =
-    promo;
+  const {
+    metaNaslov,
+    metaDescription,
+    naslov,
+    podnaslov,
+    video,
+    cijena,
+    asterisk,
+  } = promo;
   const router = useRouter();
   return (
     <div>
@@ -80,8 +87,9 @@ export default function Promo({ home, promo }) {
                     </a>
                   </div>
                   <ul className="pl-4 list-disc mt-2 text-sm">
-                    <li>A maximum of 2 months can be purchased per person</li>
-                    <li>Valid for months January, February and March</li>
+                    {asterisk.map((item, index) => (
+                      <li key={index}>{item}</li>
+                    ))}
                   </ul>
                 </div>
               </div>
