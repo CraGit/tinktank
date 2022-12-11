@@ -64,7 +64,7 @@ export default function Promo({ home, promo }) {
                 </h1>
 
                 <div className="flex flex-col mt-6 justify-start">
-                  <span className="title-font font-medium text-4xl text-red-700">
+                  <span className="title-font font-medium text-2xl text-red-700">
                     for only
                     <span className="text-gray-900 line-through text-2xl">
                       <br /> €230.00 <br />
