@@ -69,7 +69,7 @@ export default function Promo({ home, promo }) {
                     <span className="text-gray-900 line-through text-2xl">
                       <br /> €230.00 <br />
                     </span>
-                    <span className="text-red-700">{cijena}</span>
+                    <span className="text-red-700 text-4xl">{cijena}</span>
                   </span>
 
                   <div className="flex flex-row justify-start itemc-center mt-4">
