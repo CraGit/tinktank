@@ -86,7 +86,7 @@ export default function Promo({ home, promo }) {
                       Call us
                     </a>
                   </div>
-                  <ul className="pl-4 list-disc mt-2 text-sm">
+                  <ul className="text-lg mt-3 py-1">
                     {asterisk.map((item, index) => (
                       <li key={index}>{item}</li>
                     ))}
