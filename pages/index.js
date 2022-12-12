@@ -406,7 +406,7 @@ export default function Home({ home }) {
         <div className="google-map-code relative flex scroll-mt-16">
           <iframe
             title="TinkTank Location"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2893.532987743639!2d16.459192529927282!3d43.51207710280941!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x13355e17e477fba5%3A0x525df4b17da1aa9a!2zVnJhbsSNacSHZXZhIHVsLiA2LCAyMTAwMCwgU3BsaXQ!5e0!3m2!1sen!2shr!4v1669144458001!5m2!1sen!2shr"
+            src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d11574.130014553826!2d16.4637115!3d43.5120872!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x68a33a2820601663!2sTinkTank%20Coworking!5e0!3m2!1sen!2shr!4v1670836592320!5m2!1sen!2shr"
             style={{ border: 0, width: "100%", height: "450px" }}
             allowFullScreen=""
             loading="lazy"
