@@ -26,7 +26,9 @@ export default function Header() {
               alt="logo"
             />
           </Link>
-          <div className="lg:hidden pr-2"><Lang /></div>
+          <div className="lg:hidden pr-2">
+            <Lang />
+          </div>
           <button
             type="button"
             className="p-2 lg:hidden"

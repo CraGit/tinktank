@@ -40,6 +40,7 @@ export default function Home({ home }) {
     faqPodnaslov,
     faqPitanjeOdgovori,
     contactNaslov,
+    promoBannerText,
   } = home;
 
   const router = useRouter();
@@ -60,7 +61,11 @@ export default function Home({ home }) {
         /> */}
         <meta property="og:description" content={metaDescription} />
       </Head>
-      <Hero background={heroPozadina} botun={heroBotunTekst} />
+      <Hero
+        background={heroPozadina}
+        botun={heroBotunTekst}
+        promoBannerText={promoBannerText}
+      />
       {/* ABOUT*/}
       <Section naslov={aboutSekcija} id="about">
         <div className="grid grid-cols-1 gap-y-8  lg:items-center lg:gap-x-12">
