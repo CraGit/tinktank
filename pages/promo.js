@@ -9,7 +9,7 @@ import Amenities from "../components/Amenities";
 export default function Promo({ home, promo }) {
   const { aboutAmenities } = home;
   const {
-    metaNaslov,
+    metaTitle,
     metaDescription,
     naslov,
     podnaslov,
@@ -22,7 +22,7 @@ export default function Promo({ home, promo }) {
     <div>
       <Head>
         <meta name="robots" content="noindex, nofollow" />
-        <title>{metaNaslov}</title>
+        <title>{metaTitle}</title>
         <meta name="description" content={metaDescription} />
       </Head>
       <main>
