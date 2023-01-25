@@ -55,10 +55,10 @@ export default function Home({ home }) {
           content="5os01j09gogxswq3fhovnrsce3vz4j"
         />
         <meta property="og:title" content={metaTitle} />
-        {/* <meta
+        <meta
           property="og:image"
-          content="https://explore.hr/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2Fmbkud2lk1r1a%2F54JtODSYu8GHHj8siUqSTb%2Ffc4e891ed5aa888b554d8b1be6f6c2f3%2Fbluecave.jpg&w=400&h=400"
-        /> */}
+          content="http://tinktank.hr/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2F4mlhun5iurl4%2F2vMSR4XzsaMjHSMWQvW6AF%2Ff79ac3cbc658683ee22be10696d0c614%2FDSC01540.jpg&w=750&q=75"
+        />
         <meta property="og:description" content={metaDescription} />
       </Head>
       <Hero
