@@ -5,7 +5,6 @@ import PromoBanner from "./PromoBanner";
 import Image from "next/image";
 export default function Hero({ background, botun, promoBannerText }) {
   const router = useRouter();
-
   return (
     <>
       {promoBannerText.length > 0 && (
@@ -58,7 +57,7 @@ export default function Hero({ background, botun, promoBannerText }) {
             alt={background.fields.title}
             className="absolute z-10 h-full object-cover sm:w-full"
             fill
-            objectFit="cover"
+            style={{ objectFit: "cover" }}
           />
         )}
       </div>
