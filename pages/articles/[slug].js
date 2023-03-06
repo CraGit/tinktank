@@ -54,6 +54,16 @@ export default function BlogPage({ blog }) {
   console.log(blog);
   return (
     <>
+    <Head>
+        <title>{metaTitle}</title>
+        <meta name="description" content={metaDescription} />
+        <meta property="og:title" content={metaTitle} />
+        <meta
+          property="og:image"
+          content="https://tinktank.hr/_next/image?url=https%3A%2F%2Fimages.ctfassets.net%2F4mlhun5iurl4%2F2vMSR4XzsaMjHSMWQvW6AF%2Ff79ac3cbc658683ee22be10696d0c614%2FDSC01540.jpg&w=750&q=75"
+        />
+        <meta property="og:description" content={metaDescription} />
+      </Head>
       <HeroSecondary heroNaslov={heroNaslov} background={heroPozadina} />
       <Section>
         <div className="flex flex-col">
