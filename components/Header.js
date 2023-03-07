@@ -93,6 +93,14 @@ export default function Header() {
             >
               {router.locale === "en" ? "photos" : "fotografije"}
             </Link>
+            <Link
+              className={`uppercase font-semibold block h-16  border-b-4 border-transparent hover:text-red-700 leading-[4rem] ${
+                active ? "text-red-700" : ""
+              }`}
+              href="/articles"
+            >
+              {router.locale === "en" ? "articles" : "članci"}
+            </Link>
 
             <Link
               className={`uppercase font-semibold block h-16  border-b-4 border-transparent hover:text-red-700 leading-[4rem] ${
@@ -229,6 +237,16 @@ export default function Header() {
                   href="/#photos"
                 >
                   {router.locale === "en" ? "photos" : "fotografije"}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  className={`uppercase font-bold text-xl block h-12   border-transparent hover:text-red-700 ${
+                    active ? "text-red-700" : ""
+                  }`}
+                  href="/articles"
+                >
+                  {router.locale === "en" ? "articles" : "članci"}
                 </Link>
               </li>
 

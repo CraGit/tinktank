@@ -67,7 +67,7 @@ export default function BlogPage({ blog }) {
       <HeroSecondary heroNaslov={heroNaslov} background={heroPozadina} />
       <Section>
         <div className="flex flex-col">
-          <div className="prose md:leading-7 prose-p:my-0 prose-headings:my-6 max-w-none prose-p:text-justify">
+          <div className="prose md:leading-7 prose-p:my-0 prose-headings:my-6 max-w-none prose-p:text-justify text-lg">
             {documentToReactComponents(sadrzaj, options)}
           </div>
         </div>

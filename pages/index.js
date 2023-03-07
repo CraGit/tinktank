@@ -8,8 +8,10 @@ import Gallery from "../components/Gallery";
 import FaqList from "../components/FaqList";
 import ContactForm from "../components/ContactForm";
 import Amenities from "../components/Amenities";
+import ArticleCard from "../components/ArticleCard";
+import Link from "next/link";
 
-export default function Home({ home }) {
+export default function Home({ home, clanci }) {
   const {
     metaTitle,
     metaDescription,
@@ -397,6 +399,46 @@ export default function Home({ home }) {
       >
         <Gallery galerija={photosGalerija} prikazOpisa={true} />
       </Section>
+      {/* LATEST ARTICLES */}
+      <Section
+        naslov={router.locale === "en" ? "Latest Articles" : "Zadnji članci"}
+        id="articles"
+      >
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-3">
+          {clanci.map((clanak) => (
+            <ArticleCard
+              key={clanak.fields.slug}
+              image={clanak.fields.heroPozadina.fields.file.url}
+              title={clanak.fields.heroNaslov}
+              slug={clanak.fields.slug}
+              description={clanak.fields.kratkiOpis}
+              alt={clanak.fields.heroPozadina.fields.title}
+            />
+          ))}
+        </div>
+        {/* //add view all articles button */}
+        <div className="w-full flex justify-center items-center my-6">
+          <Link
+            href="/articles"
+            className="flex items-center border-2 rounded border-red-700 bg-red-700 px-14 md:px-18 py-3 md:py-3 md:text-lg font-medium text-white hover:bg-white hover:text-red-700 focus:outline-none focus:ring active:text-red-500"
+          >
+            {router.locale === "en"
+              ? "View all articles"
+              : "Pogledaj sve članke"}
+            <svg
+              fill="none"
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              className="w-4 h-4 ml-2"
+              viewBox="0 0 24 24"
+            >
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </Link>
+        </div>
+      </Section>
 
       {/* FAQ
        */}
@@ -439,11 +481,17 @@ export async function getStaticProps({ locale }) {
     content_type: "naslovnica",
     locale,
   });
+  const clanci = await client.getEntries({
+    content_type: "clanak",
+    limit: 3,
+    locale,
+  });
 
   return {
     revalidate: 30,
     props: {
       home: home.items[0].fields,
+      clanci: clanci.items,
     },
   };
 }
