@@ -89,7 +89,7 @@ export async function getStaticProps({ locale, params }) {
   });
 
   return {
-    revalidate: 86400,
+    revalidate: 1800,
     props: {
       blog: blogs.items[0].fields,
     },
@@ -109,7 +109,6 @@ export const getStaticPaths = async () => {
   });
   const paths = pathsHr.concat(pathsEn);
   return {
-    revalidate: 1800,
     paths,
     fallback: "blocking",
   };
