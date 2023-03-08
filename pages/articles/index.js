@@ -54,7 +54,7 @@ export async function getStaticProps({ locale }) {
   });
 
   return {
-    revalidate: 30,
+    revalidate: 1800,
     props: {
       stranica: stranica.items[0].fields,
       clanci: clanci.items,
