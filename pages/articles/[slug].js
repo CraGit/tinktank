@@ -54,7 +54,7 @@ export default function BlogPage({ blog }) {
   console.log(blog);
   return (
     <>
-    <Head>
+      <Head>
         <title>{metaTitle}</title>
         <meta name="description" content={metaDescription} />
         <meta property="og:title" content={metaTitle} />
@@ -74,9 +74,11 @@ export default function BlogPage({ blog }) {
       </Section>
       {/* FAQ
        */}
-      <Section naslov={faqNaslov} id="faq">
-        <FaqList faqList={faqPitanjeOdgovori} />
-      </Section>
+      {faqPitanjeOdgovori && faqPitanjeOdgovori.length > 1 && (
+        <Section naslov={faqNaslov} id="faq">
+          <FaqList faqList={faqPitanjeOdgovori} />
+        </Section>
+      )}
     </>
   );
 }

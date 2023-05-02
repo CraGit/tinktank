@@ -442,9 +442,11 @@ export default function Home({ home, clanci }) {
 
       {/* FAQ
        */}
-      <Section naslov={faqNaslov} id="faq">
-        <FaqList faqList={faqPitanjeOdgovori} />
-      </Section>
+      {faqPitanjeOdgovori && faqPitanjeOdgovori.length > 1 && (
+        <Section naslov={faqNaslov} id="faq">
+          <FaqList faqList={faqPitanjeOdgovori} />
+        </Section>
+      )}
       {/* LOCATION */}
       <Section
         naslov={router.locale === "en" ? "Location" : "Lokacija"}
