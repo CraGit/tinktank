@@ -105,7 +105,7 @@ const Footer = () => {
         </div>
 
         <div className="grid grid-cols-2 gap-8 pt-12 border-t border-red-700 sm:grid-cols-2">
-          <div className="flex flex-col mt-4 space-y-2 text-sm">
+          <address className="flex flex-col mt-4 space-y-2 text-sm not-italic">
             <p className="font-semibold">TinkTank</p>
 
             <span>vl. Martina Vukušić</span>
@@ -115,7 +115,7 @@ const Footer = () => {
 
             <span>{router.locale === "en" ? "Croatia" : "Hrvatska"}</span>
             <span>OIB: 72132761689</span>
-          </div>
+          </address>
 
           <div className="flex flex-col mt-4 space-y-2 text-sm items-end">
             <p className="font-semibold">
