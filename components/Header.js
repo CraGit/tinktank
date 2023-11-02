@@ -110,6 +110,14 @@ export default function Header() {
             >
               {router.locale === "en" ? "location" : "lokacija"}
             </Link>
+            <a
+              className="uppercase font-semibold block h-16  border-b-4 border-transparent hover:text-red-700 leading-[4rem]"
+              target="_blank"
+              rel="noreferrer"
+              href="https://edukacije.tinktank.hr"
+            >
+              {router.locale === "en" ? "education" : "edukacije"}
+            </a>
             <Link
               className={`uppercase font-semibold block h-16  border-b-4 border-transparent hover:text-red-700 leading-[4rem] ${
                 active ? "text-red-700" : ""
@@ -260,6 +268,14 @@ export default function Header() {
                   {router.locale === "en" ? "location" : "lokacija"}
                 </Link>
               </li>
+              <a
+                className="uppercase font-bold text-xl block h-12   border-transparent hover:text-red-700"
+                href="https://edukacije.tinktank.hr"
+                target="_blank"
+                rel="noreferrer"
+              >
+                {router.locale === "en" ? "education" : "edukacije"}
+              </a>
               <li>
                 <Link
                   className={`uppercase font-bold text-xl block h-12   border-transparent hover:text-red-700 ${
