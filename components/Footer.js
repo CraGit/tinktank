@@ -169,7 +169,7 @@ const Footer = () => {
         </div>
 
         <p className="text-xs font-semibold pb-2 sm:pb-4">
-          TinkTank &copy; 2023
+          TinkTank &copy; {new Date().getFullYear()}
         </p>
       </div>
       <ContactBar />
