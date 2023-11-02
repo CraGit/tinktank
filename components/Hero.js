@@ -7,13 +7,13 @@ export default function Hero({ background, botun, promoBannerText }) {
   const router = useRouter();
   return (
     <>
-      {promoBannerText.length > 0 && (
+      {/* {promoBannerText.length > 0 && (
         <PromoBanner
           text={promoBannerText}
           link="/promo"
           botun={router.locale === "en" ? "Click Here" : "Saznaj više"}
         />
-      )}
+      )} */}
       <div className="w-full relative flex flex-col justify-around items-start md:items-center h-[55vh] sm:h-screen overflow-hidden">
         <div className="bg-black/25 w-full h-full absolute top-0 left-0 z-20 flex justify-center items-center"></div>
         <div className="px-8 mt-16 md:mt-60 z-30 md:text-center">
