@@ -1,7 +1,7 @@
 import Button from "./Button";
 
 import { useRouter } from "next/router";
-import PromoBanner from "./PromoBanner";
+// import PromoBanner from "./PromoBanner";
 import Image from "next/image";
 export default function Hero({ background, botun, promoBannerText }) {
   const router = useRouter();
