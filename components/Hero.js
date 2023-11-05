@@ -58,6 +58,7 @@ export default function Hero({ background, botun, promoBannerText }) {
             className="absolute z-10 h-full object-cover sm:w-full"
             fill
             style={{ objectFit: "cover" }}
+            priority
           />
         )}
       </div>
