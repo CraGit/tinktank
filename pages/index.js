@@ -182,10 +182,10 @@ export default function Home({ home, clanci }) {
                 <h2 className="text-sm tracking-widest title-font mb-1 font-medium uppercase">
                   {price1StupacNaslov}
                 </h2>
-                <h1 className="text-5xl text-gray-900 leading-none flex items-center pb-4 mb-4 border-b border-gray-200">
+                <h2 className="text-5xl text-gray-900 leading-none flex items-center pb-4 mb-4 border-b border-gray-200">
                   <span>{price1StupacCijena}</span>
                   <span className="text-lg ml-1 font-normal text-gray-500"></span>
-                </h1>
+                </h2>
                 {price1StupacLista.map((item, index) => (
                   <p
                     className="flex items-center text-gray-600 mb-2"
@@ -232,9 +232,9 @@ export default function Home({ home, clanci }) {
                 <h2 className="text-sm tracking-widest title-font mb-1 font-medium uppercase">
                   {price2StupacNaslov}
                 </h2>
-                <h1 className="text-5xl text-gray-900 pb-4 mb-4 border-b border-gray-200 leading-none">
+                <h2 className="text-5xl text-gray-900 pb-4 mb-4 border-b border-gray-200 leading-none">
                   <span>{price2StupacCijena}</span>
-                </h1>
+                </h2>
                 {price2StupacLista.map((item, index) => (
                   <p
                     className="flex items-center text-gray-600 mb-2"
@@ -278,19 +278,16 @@ export default function Home({ home, clanci }) {
             </div>
 
             <div className="p-4 xl:w-1/4 md:w-1/2 w-full">
-              <div className="h-full p-6 rounded-lg border-2 border-red-700 flex flex-col relative overflow-hidden">
-                <span className="bg-red-700 text-white px-3 py-1 tracking-widest text-xs absolute right-0 top-0 rounded-bl uppercase">
-                  {router.locale === "en" ? "Popular" : "Popularno"}
-                </span>
+              <div className="h-full p-6 rounded-lg border-2 border-gray-300 flex flex-col relative overflow-hidden">
                 <h2 className="text-sm tracking-widest title-font mb-1 font-medium uppercase">
                   {price3StupacNaslov}
                 </h2>
-                <h1 className="text-5xl text-gray-900 leading-none flex items-center pb-4 mb-4 border-b border-gray-200">
+                <h2 className="text-5xl text-gray-900 leading-none flex items-center pb-4 mb-4 border-b border-gray-200">
                   <span>{price3StupacCijena}</span>
                   {/* <span className="text-lg ml-1 font-normal text-gray-500">
                     /mo
                   </span> */}
-                </h1>
+                </h2>
                 {price3StupacLista.map((item, index) => (
                   <p
                     className="flex items-center text-gray-600 mb-2"
@@ -313,8 +310,8 @@ export default function Home({ home, clanci }) {
                   </p>
                 ))}
 
-                <a
-                  className="flex items-center mt-auto text-white bg-red-700 border-0 py-2 px-4 w-full focus:outline-none hover:bg-red-800 rounded"
+<a
+                  className="flex items-center mt-auto text-white bg-gray-400 border-0 py-2 px-4 w-full focus:outline-none hover:bg-gray-500 rounded"
                   href="#contact"
                 >
                   {router.locale === "en" ? "Book" : "Rezerviraj"}
@@ -333,16 +330,19 @@ export default function Home({ home, clanci }) {
               </div>
             </div>
             <div className="p-4 xl:w-1/4 md:w-1/2 w-full">
-              <div className="h-full p-6 rounded-lg border-2 border-gray-300 flex flex-col relative overflow-hidden">
+            <div className="h-full p-6 rounded-lg border-2 border-red-700 flex flex-col relative overflow-hidden">
+                <span className="bg-red-700 text-white px-3 py-1 tracking-widest text-xs absolute right-0 top-0 rounded-bl uppercase">
+                  {router.locale === "en" ? "Popular" : "Popularno"}
+                </span>
                 <h2 className="text-sm tracking-widest title-font mb-1 font-medium uppercase">
                   {price4StupacNaslov}
                 </h2>
-                <h1 className="text-5xl text-gray-900 leading-none flex items-center pb-4 mb-4 border-b border-gray-200">
+                <h2 className="text-5xl text-gray-900 leading-none flex items-center pb-4 mb-4 border-b border-gray-200">
                   <span>{price4StupacCijena}</span>
                   <span className="text-lg ml-1 font-normal text-gray-500">
                     {router.locale === "en" ? "/mo" : "/mj"}
                   </span>
-                </h1>
+                </h2>
                 {price4StupacLista.map((item, index) => (
                   <p
                     className="flex items-center text-gray-600 mb-2"
@@ -365,8 +365,8 @@ export default function Home({ home, clanci }) {
                   </p>
                 ))}
 
-                <a
-                  className="flex items-center mt-auto text-white bg-gray-400 border-0 py-2 px-4 w-full focus:outline-none hover:bg-gray-500 rounded"
+<a
+                  className="flex items-center mt-auto text-white bg-red-700 border-0 py-2 px-4 w-full focus:outline-none hover:bg-red-800 rounded"
                   href="#contact"
                 >
                   {router.locale === "en" ? "Book" : "Rezerviraj"}
