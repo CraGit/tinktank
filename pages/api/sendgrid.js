@@ -1,12 +1,21 @@
-import sendgrid from "@sendgrid/mail";
+import nodemailer from "nodemailer";
 
-sendgrid.setApiKey(process.env.SENDGRID_API_KEY);
+// Create transporter with your SMTP configuration
+const transporter = nodemailer.createTransporter({
+  host: "mail.killerclick.com",
+  port: 465,
+  secure: true, // true for 465, false for other ports
+  auth: {
+    user: "smtp@killerclick.com",
+    pass: "11KCsmtp11!!"
+  }
+});
 
 async function sendEmail(req, res) {
   try {
-    await sendgrid.send({
+    await transporter.sendMail({
       to: "info@tinktank.hr", // Your email where you'll receive emails
-      from: "info@tinktank.hr", // your website email address here
+      from: "smtp@killerclick.com", // your SMTP email address
       replyTo: req.body.email,
       subject: `TinkTank - Upit s web stranice`,
       html: `Ime: <strong>${req.body.name}</strong><br/>

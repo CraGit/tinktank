@@ -35,7 +35,7 @@ export default function ContactForm() {
         email,
         message,
       };
-      const res = await fetch("/api/sendgrid", {
+      const res = await fetch("/api/email", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
