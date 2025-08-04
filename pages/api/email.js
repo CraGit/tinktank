@@ -11,7 +11,13 @@ const transporter = nodemailer.createTransporter({
   }
 });
 
-async function sendEmail(req, res) {
+export default async function handler(req, res) {
+  // Only allow POST method
+  if (req.method !== 'POST') {
+    res.setHeader('Allow', ['POST']);
+    return res.status(405).json({ error: `Method ${req.method} Not Allowed` });
+  }
+
   try {
     await transporter.sendMail({
       to: process.env.SMTP_TO_EMAIL, // Your email where you'll receive emails
@@ -24,10 +30,9 @@ async function sendEmail(req, res) {
       Poruka: <strong>${req.body.message}</strong><br/></div>`,
     });
   } catch (error) {
+    console.error('Email sending error:', error);
     return res.status(error.statusCode || 500).json({ error: error.message });
   }
 
   return res.status(200).json({ error: "" });
 }
-
-export default sendEmail;
