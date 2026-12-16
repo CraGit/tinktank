@@ -20,6 +20,8 @@ type Body = {
   locale?: string;
 };
 
+type Detail = { label: string; value: string };
+
 const inquiryLabels: Record<InquiryType, string> = {
   cowork: "Coworking",
   rental: "Iznajmljivanje prostora",
@@ -27,32 +29,172 @@ const inquiryLabels: Record<InquiryType, string> = {
 };
 
 const planLabels: Record<CoworkPlan, string> = {
-  daily: "Dnevno / Daily",
-  weekly: "Tjedno / Weekly",
-  monthly: "Mjesečno / Monthly",
-  yearly: "Godišnje / Yearly",
+  daily: "Dnevno",
+  weekly: "Tjedno",
+  monthly: "Mjesečno",
+  yearly: "Godišnje",
 };
 
 const rentalModeLabels: Record<RentalMode, string> = {
-  oneTime: "Jednokratno / One-time",
-  standing: "Stalni termin / Standing",
+  oneTime: "Jednokratno",
+  standing: "Stalni termin",
 };
 
-function row(label: string, value: string) {
-  return `${escapeHtml(label)}: <strong>${escapeHtml(value)}</strong><br/>`;
+const localeLabels: Record<string, string> = {
+  hr: "Hrvatski",
+  en: "English",
+};
+
+const croatianMonths = [
+  "siječnja",
+  "veljače",
+  "ožujka",
+  "travnja",
+  "svibnja",
+  "lipnja",
+  "srpnja",
+  "kolovoza",
+  "rujna",
+  "listopada",
+  "studenoga",
+  "prosinca",
+] as const;
+
+function parseLocalDateParts(value: string) {
+  const match = value
+    .trim()
+    .match(
+      /^(\d{4})-(\d{2})-(\d{2})(?:[T\s](\d{2}):(\d{2})(?::(\d{2}))?)?/
+    );
+
+  if (!match) return null;
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const hour = match[4] !== undefined ? Number(match[4]) : null;
+  const minute = match[5] !== undefined ? Number(match[5]) : null;
+
+  if (
+    month < 1 ||
+    month > 12 ||
+    day < 1 ||
+    day > 31 ||
+    (hour !== null && (hour < 0 || hour > 23)) ||
+    (minute !== null && (minute < 0 || minute > 59))
+  ) {
+    return null;
+  }
+
+  return { year, month, day, hour, minute };
 }
 
-function formatDateTime(value: string) {
-  const normalized = value.includes("T") ? value : value.replace(" ", "T");
-  const date = new Date(normalized);
-  if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleString("hr-HR", {
-    year: "numeric",
-    month: "2-digit",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-  });
+function formatCroatianDate(value: string) {
+  const parts = parseLocalDateParts(value);
+  if (!parts) return value;
+
+  const datePart = `${parts.day}. ${croatianMonths[parts.month - 1]} ${parts.year}.`;
+
+  if (parts.hour === null || parts.minute === null) {
+    return datePart;
+  }
+
+  const time = `${String(parts.hour).padStart(2, "0")}:${String(parts.minute).padStart(2, "0")}`;
+  return `${datePart} u ${time}`;
+}
+
+function detailRow(label: string, value: string) {
+  return `
+    <tr>
+      <td style="padding:10px 0;border-bottom:1px solid #ebe7e2;color:#5c5c5c;font-size:13px;width:38%;vertical-align:top;">
+        ${escapeHtml(label)}
+      </td>
+      <td style="padding:10px 0;border-bottom:1px solid #ebe7e2;color:#1a1a1a;font-size:15px;font-weight:700;vertical-align:top;">
+        ${escapeHtml(value)}
+      </td>
+    </tr>`;
+}
+
+function buildEmailHtml({
+  typeLabel,
+  details,
+  name,
+  email,
+  phone,
+  message,
+}: {
+  typeLabel: string;
+  details: Detail[];
+  name: string;
+  email: string;
+  phone: string;
+  message: string;
+}) {
+  const detailRows = details.map((item) => detailRow(item.label, item.value)).join("");
+  const messageHtml = escapeHtml(message).replace(/\r\n|\n|\r/g, "<br/>");
+
+  return `<!DOCTYPE html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TinkTank upit</title>
+</head>
+<body style="margin:0;padding:0;background:#f7f5f3;font-family:Nunito,Arial,Helvetica,sans-serif;color:#1a1a1a;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f7f5f3;padding:24px 12px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;overflow:hidden;border:1px solid #ebe7e2;">
+          <tr>
+            <td style="background:#b70000;padding:22px 28px;">
+              <div style="font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.82);font-weight:700;">
+                TinkTank
+              </div>
+              <div style="margin-top:6px;font-size:22px;line-height:1.3;font-weight:800;color:#ffffff;">
+                Novi upit s weba
+              </div>
+              <div style="margin-top:8px;display:inline-block;background:rgba(255,255,255,0.16);color:#ffffff;font-size:13px;font-weight:700;padding:6px 10px;border-radius:999px;">
+                ${escapeHtml(typeLabel)}
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:28px;">
+              <div style="font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#b70000;font-weight:800;margin-bottom:8px;">
+                Detalji upita
+              </div>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                ${detailRows}
+              </table>
+
+              <div style="margin-top:28px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#b70000;font-weight:800;margin-bottom:8px;">
+                Kontakt
+              </div>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                ${detailRow("Ime", name)}
+                ${detailRow("E-mail", email)}
+                ${detailRow("Mobitel", phone)}
+              </table>
+
+              <div style="margin-top:28px;font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:#b70000;font-weight:800;margin-bottom:10px;">
+                Poruka
+              </div>
+              <div style="background:#f7f5f3;border:1px solid #ebe7e2;border-radius:12px;padding:16px 18px;font-size:15px;line-height:1.6;color:#1a1a1a;white-space:normal;">
+                ${messageHtml}
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:16px 28px 22px;border-top:1px solid #ebe7e2;background:#faf9f7;color:#5c5c5c;font-size:12px;">
+              Odgovori na ovaj e-mail ide izravno pošiljatelju (${escapeHtml(email)}).
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
 }
 
 export async function POST(request: Request) {
@@ -119,30 +261,42 @@ export async function POST(request: Request) {
   });
 
   const typeLabel = inquiryLabels[inquiryType];
-  let detailsHtml = row("Vrsta upita", typeLabel);
+  const details: Detail[] = [{ label: "Vrsta upita", value: typeLabel }];
 
   if (inquiryType === "cowork" && coworkPlan) {
-    detailsHtml += row("Paket", planLabels[coworkPlan]);
+    details.push({ label: "Paket", value: planLabels[coworkPlan] });
   }
 
   if (inquiryType === "rental" && rentalMode) {
-    detailsHtml += row("Rezervacija", rentalModeLabels[rentalMode]);
+    details.push({ label: "Rezervacija", value: rentalModeLabels[rentalMode] });
   }
 
   if (preferredDate) {
-    detailsHtml += row("Željeni datum", preferredDate);
+    details.push({
+      label: "Željeni datum",
+      value: formatCroatianDate(preferredDate),
+    });
   }
 
   if (preferredDateTime) {
-    detailsHtml += row("Željeni datum i vrijeme", formatDateTime(preferredDateTime));
+    details.push({
+      label: "Željeni datum i vrijeme",
+      value: formatCroatianDate(preferredDateTime),
+    });
   }
 
   if (durationHours) {
-    detailsHtml += row("Trajanje (sati)", durationHours);
+    details.push({
+      label: "Trajanje",
+      value: `${durationHours} ${durationHours === "1" ? "sat" : "sati"}`,
+    });
   }
 
   if (locale) {
-    detailsHtml += row("Jezik stranice", locale);
+    details.push({
+      label: "Jezik stranice",
+      value: localeLabels[locale] || locale,
+    });
   }
 
   try {
@@ -150,12 +304,15 @@ export async function POST(request: Request) {
       to,
       from,
       replyTo: email,
-      subject: `TinkTank - ${typeLabel} - ${name}`,
-      html: `${detailsHtml}
-Ime: <strong>${escapeHtml(name)}</strong><br/>
-Email: <strong>${escapeHtml(email)}</strong><br/>
-Mobitel: <strong>${escapeHtml(phone)}</strong><br/>
-Poruka: <strong>${escapeHtml(message)}</strong>`,
+      subject: `TinkTank · ${typeLabel} · ${name}`,
+      html: buildEmailHtml({
+        typeLabel,
+        details,
+        name,
+        email,
+        phone,
+        message,
+      }),
     });
   } catch (error) {
     console.error("Email sending error:", error);
