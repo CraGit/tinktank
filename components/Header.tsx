@@ -11,6 +11,7 @@ const NAV_ITEMS = [
   { href: "/" as const, key: "home" as const },
   { href: { pathname: "/" as const, hash: "about" }, key: "about" as const },
   { href: { pathname: "/" as const, hash: "price" }, key: "price" as const },
+  { href: { pathname: "/" as const, hash: "rental" }, key: "rental" as const },
   { href: { pathname: "/" as const, hash: "photos" }, key: "photos" as const },
   { href: "/articles" as const, key: "articles" as const },
   {

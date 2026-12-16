@@ -16,6 +16,7 @@ import FaqList from "@/components/FaqList";
 import ContactForm from "@/components/ContactForm";
 import ArticleCard from "@/components/ArticleCard";
 import Pricing from "@/components/Pricing";
+import SpaceRental from "@/components/SpaceRental";
 import FadeContent from "@/components/react-bits/FadeContent";
 
 type Props = {
@@ -140,6 +141,25 @@ export default async function HomePage({ params }: Props) {
           <Pricing tiers={tiers} />
         </FadeContent>
       </Section>
+
+      {home.rentalNaslov ? (
+        <Section title={home.rentalSekcija} id="rental">
+          <SpaceRental
+            content={{
+              headline: home.rentalNaslov,
+              tagline: home.rentalPodnaslov || "",
+              body: home.rentalOpis || "",
+              uses: home.rentalLista || [],
+              oneOffLabel: home.rentalJednokratnoNaslov || "",
+              oneOffText: home.rentalJednokratnoTekst || "",
+              recurringLabel: home.rentalStalniNaslov || "",
+              recurringText: home.rentalStalniTekst || "",
+              note: home.rentalNapomena || "",
+              cta: home.rentalBotunTekst || "",
+            }}
+          />
+        </Section>
+      ) : null}
 
       <Section title={t("photos")} id="photos">
         <Gallery images={home.photosGalerija} showCaptions />

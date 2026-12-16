@@ -51,6 +51,17 @@ export type HomeFields = {
   faqPodnaslov?: string;
   faqPitanjeOdgovori?: KeyValue[];
   contactNaslov: string;
+  rentalSekcija?: string;
+  rentalNaslov?: string;
+  rentalPodnaslov?: string;
+  rentalOpis?: string;
+  rentalLista?: string[];
+  rentalJednokratnoNaslov?: string;
+  rentalJednokratnoTekst?: string;
+  rentalStalniNaslov?: string;
+  rentalStalniTekst?: string;
+  rentalNapomena?: string;
+  rentalBotunTekst?: string;
 };
 
 export type ArticleFields = {
