@@ -1,45 +1,45 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import type { Country } from "react-phone-number-input";
-import { getCountryCallingCode } from "react-phone-number-input";
+import {
+  getCountries,
+  getCountryCallingCode,
+  type CountryCode,
+} from "libphonenumber-js";
+import enLabels from "react-phone-number-input/locale/en";
 import { cn } from "@/lib/utils";
 
-type CountryOption = {
-  value?: Country;
-  label: string;
-  divider?: boolean;
-};
+const PRIORITY_COUNTRIES: CountryCode[] = [
+  "HR",
+  "SI",
+  "BA",
+  "RS",
+  "ME",
+  "MK",
+  "IT",
+  "DE",
+  "AT",
+  "HU",
+];
 
 type PhoneCountrySelectProps = {
-  value?: Country;
-  onChange: (country?: Country) => void;
-  options: CountryOption[];
-  disabled?: boolean;
-  readOnly?: boolean;
-  name?: string;
-  iconComponent?: React.ElementType;
-  className?: string;
-  onFocus?: (event: React.FocusEvent<HTMLElement>) => void;
-  onBlur?: (event: React.FocusEvent<HTMLElement>) => void;
-  "aria-label"?: string;
+  value: CountryCode;
+  onChange: (country: CountryCode) => void;
   searchPlaceholder?: string;
   noResultsLabel?: string;
+  "aria-label"?: string;
 };
+
+function countryLabel(code: CountryCode) {
+  return (enLabels as Record<string, string>)[code] || code;
+}
 
 export default function PhoneCountrySelect({
   value,
   onChange,
-  options,
-  disabled,
-  readOnly,
-  name,
-  className,
-  onFocus,
-  onBlur,
-  "aria-label": ariaLabel,
   searchPlaceholder = "Search country…",
   noResultsLabel = "No results",
+  "aria-label": ariaLabel,
 }: PhoneCountrySelectProps) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -47,20 +47,28 @@ export default function PhoneCountrySelect({
   const searchRef = useRef<HTMLInputElement>(null);
   const listId = useId();
 
+  const countries = useMemo(() => {
+    const all = getCountries();
+    const priority = PRIORITY_COUNTRIES.filter((code) => all.includes(code));
+    const rest = all
+      .filter((code) => !priority.includes(code))
+      .sort((a, b) => countryLabel(a).localeCompare(countryLabel(b)));
+    return [...priority, ...rest];
+  }, []);
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return options.filter((option) => {
-      if (option.divider || !option.value) return false;
-      if (!q) return true;
-      const code = getCountryCallingCode(option.value);
+    if (!q) return countries;
+    return countries.filter((code) => {
+      const calling = getCountryCallingCode(code);
       return (
-        option.label.toLowerCase().includes(q) ||
-        option.value.toLowerCase().includes(q) ||
-        `+${code}`.includes(q) ||
-        code.includes(q)
+        countryLabel(code).toLowerCase().includes(q) ||
+        code.toLowerCase().includes(q) ||
+        `+${calling}`.includes(q) ||
+        calling.includes(q)
       );
     });
-  }, [options, query]);
+  }, [countries, query]);
 
   useEffect(() => {
     if (!open) return;
@@ -88,35 +96,25 @@ export default function PhoneCountrySelect({
   }, [open]);
 
   useEffect(() => {
-    if (open) {
-      searchRef.current?.focus();
-    }
+    if (open) searchRef.current?.focus();
   }, [open]);
 
-  const toggle = () => {
-    if (disabled || readOnly) return;
-    setOpen((prev) => !prev);
-    setQuery("");
-  };
-
   return (
-    <div ref={rootRef} className={cn("relative shrink-0", className)}>
-      {name ? <input type="hidden" name={name} value={value || ""} /> : null}
-
+    <div ref={rootRef} className="relative shrink-0">
       <button
         type="button"
-        className="flex h-full items-center gap-1.5 pl-4 pr-2 text-neutral-700 outline-none transition hover:text-brand focus-visible:text-brand disabled:cursor-not-allowed disabled:opacity-60"
+        className="flex h-full items-center gap-1.5 pl-4 pr-2 text-neutral-700 outline-none transition hover:text-brand focus-visible:text-brand"
         aria-label={ariaLabel || "Country"}
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
-        disabled={disabled || readOnly}
-        onClick={toggle}
-        onFocus={onFocus}
-        onBlur={onBlur}
+        onClick={() => {
+          setOpen((prev) => !prev);
+          setQuery("");
+        }}
       >
         <span className="text-base font-semibold tabular-nums tracking-tight">
-          {value ? `+${getCountryCallingCode(value)}` : "+"}
+          +{getCountryCallingCode(value)}
         </span>
         <svg
           viewBox="0 0 12 8"
@@ -160,13 +158,10 @@ export default function PhoneCountrySelect({
                 {noResultsLabel}
               </li>
             ) : (
-              filtered.map((option) => {
-                const active = option.value === value;
-                const code = option.value
-                  ? getCountryCallingCode(option.value)
-                  : "";
+              filtered.map((code) => {
+                const active = code === value;
                 return (
-                  <li key={option.value}>
+                  <li key={code}>
                     <button
                       type="button"
                       role="option"
@@ -175,14 +170,15 @@ export default function PhoneCountrySelect({
                         "flex w-full items-center justify-between gap-3 px-3 py-2 text-left text-sm transition hover:bg-brand/5",
                         active && "bg-brand/10 font-semibold text-brand"
                       )}
+                      onMouseDown={(e) => e.preventDefault()}
                       onClick={() => {
-                        onChange(option.value);
+                        onChange(code);
                         setOpen(false);
                         setQuery("");
                       }}
                     >
                       <span className="min-w-0 truncate text-neutral-800">
-                        {option.label}
+                        {countryLabel(code)}
                       </span>
                       <span
                         className={cn(
@@ -190,7 +186,7 @@ export default function PhoneCountrySelect({
                           active && "text-brand"
                         )}
                       >
-                        +{code}
+                        +{getCountryCallingCode(code)}
                       </span>
                     </button>
                   </li>

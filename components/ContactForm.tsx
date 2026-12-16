@@ -2,14 +2,8 @@
 
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import PhoneInput, {
-  isPossiblePhoneNumber,
-  type Value as PhoneValue,
-} from "react-phone-number-input";
-import enLabels from "react-phone-number-input/locale/en";
 import { useRouter } from "@/i18n/navigation";
-import PhoneCountrySelect from "./PhoneCountrySelect";
-import "react-phone-number-input/style.css";
+import PhoneField, { isPhonePossible } from "./PhoneField";
 
 type InquiryType = "cowork" | "rental" | "other";
 type CoworkPlan = "daily" | "weekly" | "monthly" | "yearly";
@@ -27,7 +21,7 @@ export default function ContactForm() {
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState<PhoneValue | undefined>();
+  const [phone, setPhone] = useState<string | undefined>();
   const [message, setMessage] = useState("");
   const [inquiryType, setInquiryType] = useState<InquiryType | "">("");
   const [coworkPlan, setCoworkPlan] = useState<CoworkPlan | "">("");
@@ -50,7 +44,7 @@ export default function ContactForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!phone || !isPossiblePhoneNumber(phone)) {
+    if (!isPhonePossible(phone)) {
       setPhoneError(true);
       return;
     }
@@ -131,29 +125,15 @@ export default function ContactForm() {
         <label htmlFor="phone" className="mb-2 block text-sm font-semibold">
           {t("phone")}
         </label>
-        <PhoneInput
+        <PhoneField
           id="phone"
-          defaultCountry="HR"
-          labels={enLabels}
-          countrySelectComponent={PhoneCountrySelect}
-          countrySelectProps={{
-            searchPlaceholder: t("countrySearch"),
-            noResultsLabel: t("countryNoResults"),
-          }}
-          value={phone}
+          invalid={phoneError}
+          searchPlaceholder={t("countrySearch")}
+          noResultsLabel={t("countryNoResults")}
           onChange={(value) => {
             setPhone(value);
             if (phoneError) setPhoneError(false);
           }}
-          numberInputProps={{
-            className:
-              "min-w-0 flex-1 border-0 bg-transparent py-3 pr-4 text-neutral-900 outline-none placeholder:text-neutral-400",
-            required: true,
-            name: "phone",
-            autoComplete: "tel",
-            placeholder: "91 234 5678",
-          }}
-          className="PhoneInput--brand flex w-full items-center rounded-xl border border-neutral-200 bg-stone-soft transition focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/20"
         />
         {phoneError ? (
           <p className="mt-1.5 text-sm text-brand">{t("phoneInvalid")}</p>
