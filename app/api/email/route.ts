@@ -184,11 +184,6 @@ function buildEmailHtml({
               </div>
             </td>
           </tr>
-          <tr>
-            <td style="padding:16px 28px 22px;border-top:1px solid #ebe7e2;background:#faf9f7;color:#5c5c5c;font-size:12px;">
-              Odgovori na ovaj e-mail ide izravno pošiljatelju (${escapeHtml(email)}).
-            </td>
-          </tr>
         </table>
       </td>
     </tr>
