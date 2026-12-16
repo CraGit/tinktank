@@ -13,7 +13,7 @@ export default async function Footer() {
           <div className="flex gap-5">
             <a
               className="transition-opacity hover:opacity-70"
-              href="https://instagram.com/tinktankcoworking"
+              href="https://www.instagram.com/tinktank_______coworking/"
               target="_blank"
               rel="noreferrer"
             >
