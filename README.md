@@ -1,34 +1,57 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# TinkTank Coworking (tinktank.hr)
 
-## Getting Started
+Next.js App Router marketing site for TinkTank coworking in Split. Content is managed in Contentful (hr / en).
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (App Router) + React 19 + TypeScript
+- next-intl (`hr` default, `en` prefixed)
+- Tailwind CSS + Contentful + Nodemailer SMTP contact form
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+## Environment variables
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+Create a `.env.local` with:
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+```bash
+CONTENTFUL_SPACE_ID=
+CONTENTFUL_ACCESS_KEY=
+SMTP_HOST=
+SMTP_PORT=
+SMTP_SECURE=true
+SMTP_USER=
+SMTP_PASS=
+SMTP_TO_EMAIL=
+SMTP_FROM_EMAIL=
+SITE_URL=https://tinktank.hr
+```
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run dev     # development server
+npm run build   # production build (+ next-sitemap)
+npm run start   # start production server
+npm run lint    # ESLint
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Routes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+| Path | Description |
+|------|-------------|
+| `/` / `/en` | Homepage |
+| `/articles` | Article listing |
+| `/articles/[slug]` | Article detail |
+| `/privacy-policy` | Privacy policy |
+| `/terms-of-use` | Terms of use |
+| `/message-sent` | Contact form success |
+| `/admin` | Redirect to Contentful |
+| `/webmail` | Redirect to webmail |

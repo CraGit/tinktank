@@ -1,0 +1,55 @@
+{
+  "nav": {
+    "home": "početna",
+    "about": "o nama",
+    "price": "cijene",
+    "photos": "fotografije",
+    "articles": "članci",
+    "location": "lokacija",
+    "education": "edukacije",
+    "contact": "kontakt",
+    "openMenu": "Otvori izbornik",
+    "closeMenu": "Zatvori izbornik"
+  },
+  "hero": {
+    "titleBefore": "TINK TANK",
+    "titleHighlight": "EDUKACIJE",
+    "titleAfter": "I COWORKING",
+    "subtitle": "Pošalji nam upit i osiguraj svoje mjesto u uredu"
+  },
+  "sections": {
+    "amenities": "Uključeno",
+    "price": "Cijena",
+    "photos": "Fotografije",
+    "articles": "Zadnji članci",
+    "location": "Lokacija",
+    "viewAllArticles": "Pogledaj sve članke",
+    "book": "Rezerviraj",
+    "popular": "Popularno",
+    "perMonth": "/mj"
+  },
+  "form": {
+    "name": "Ime*",
+    "email": "E-mail*",
+    "phone": "Tel.*",
+    "message": "Poruka*",
+    "send": "Pošalji",
+    "sending": "Šaljem…",
+    "error": "Nešto je pošlo po zlu. Pokušajte ponovo."
+  },
+  "footer": {
+    "country": "Hrvatska",
+    "contact": "Kontakt",
+    "links": "Linkovi",
+    "privacy": "Pravila privatnosti",
+    "terms": "Uvjeti korištenja"
+  },
+  "messageSent": {
+    "title": "Poruka uspješno poslana.",
+    "body": "Odgovorit ćemo Vam u najkraćem mogućem roku.",
+    "metaTitle": "Poruka uspješno poslana | TinkTank Coworking"
+  },
+  "lang": {
+    "switch": "English"
+  }
+}

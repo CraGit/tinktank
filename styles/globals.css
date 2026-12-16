@@ -2,3 +2,35 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --brand: #b70000;
+  --brand-dark: #990000;
+  --surface: #ffffff;
+  --surface-soft: #f7f5f3;
+  --ink: #1a1a1a;
+  --ink-muted: #5c5c5c;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-neutral-900 antialiased selection:bg-brand/15 selection:text-brand-900;
+  }
+
+  details > summary {
+    list-style: none;
+  }
+
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "nav": {
+    "home": "home",
+    "about": "about",
+    "price": "price",
+    "photos": "photos",
+    "articles": "articles",
+    "location": "location",
+    "education": "education",
+    "contact": "contact",
+    "openMenu": "Open main menu",
+    "closeMenu": "Close menu"
+  },
+  "hero": {
+    "titleBefore": "THE COZIEST",
+    "titleHighlight": "COWORKING",
+    "titleAfter": "SPACE",
+    "subtitle": "Send us an inquiry and secure your spot in our shared office now."
+  },
+  "sections": {
+    "amenities": "Amenities",
+    "price": "Price",
+    "photos": "Photos",
+    "articles": "Latest Articles",
+    "location": "Location",
+    "viewAllArticles": "View all articles",
+    "book": "Book",
+    "popular": "Popular",
+    "perMonth": "/mo"
+  },
+  "form": {
+    "name": "Name*",
+    "email": "E-mail*",
+    "phone": "Tel.*",
+    "message": "Message*",
+    "send": "Send",
+    "sending": "Sending…",
+    "error": "Something went wrong. Please try again."
+  },
+  "footer": {
+    "country": "Croatia",
+    "contact": "Contact",
+    "links": "Links",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use"
+  },
+  "messageSent": {
+    "title": "Message Successfully Sent.",
+    "body": "We will get back to you as soon as possible.",
+    "metaTitle": "Message Successfully Sent | TinkTank Coworking"
+  },
+  "lang": {
+    "switch": "Hrvatski"
+  }
+}
