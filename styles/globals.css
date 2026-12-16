@@ -36,3 +36,29 @@
     text-wrap: balance;
   }
 }
+
+/* Phone field: one surface with code + number */
+.PhoneInput--brand {
+  --PhoneInputCountrySelect-marginRight: 0;
+}
+
+.PhoneInput--brand .PhoneInputInput {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+}
+
+.PhoneInput--brand .PhoneInputCountry {
+  margin-right: 0;
+}
+
+/* Native select chevron with right padding */
+.FormSelect {
+  -webkit-appearance: none;
+  appearance: none;
+  background-color: #f7f5f3;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' stroke='%235c5c5c' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 0.75rem 0.5rem;
+}
