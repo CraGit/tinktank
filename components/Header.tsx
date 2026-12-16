@@ -67,14 +67,6 @@ export default function Header() {
                 {t(item.key)}
               </Link>
             ))}
-            <a
-              className={linkClass}
-              href="https://edukacije.tinktank.hr"
-              target="_blank"
-              rel="noreferrer"
-            >
-              {t("education")}
-            </a>
             <LangSwitch />
           </nav>
 
@@ -163,14 +155,6 @@ export default function Header() {
               {t(item.key)}
             </Link>
           ))}
-          <a
-            className="text-2xl font-extrabold uppercase tracking-wide text-white"
-            href="https://edukacije.tinktank.hr"
-            target="_blank"
-            rel="noreferrer"
-          >
-            {t("education")}
-          </a>
         </nav>
       </div>
     </>
