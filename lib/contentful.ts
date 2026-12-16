@@ -43,6 +43,7 @@ export async function getHome(locale: string): Promise<HomeFields> {
     content_type: "naslovnica",
     locale,
     limit: 1,
+    include: 2,
   });
 
   if (!res.items[0]) {

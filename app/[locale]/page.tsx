@@ -142,9 +142,7 @@ export default async function HomePage({ params }: Props) {
       </Section>
 
       <Section title={t("photos")} id="photos">
-        <FadeContent>
-          <Gallery images={home.photosGalerija} showCaptions />
-        </FadeContent>
+        <Gallery images={home.photosGalerija} showCaptions />
       </Section>
 
       <Section title={t("articles")} id="articles">

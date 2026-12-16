@@ -22,7 +22,7 @@ export default function FadeContent({
   y = 28,
 }: FadeContentProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.15 });
+  const inView = useInView(ref, { once: true, amount: 0.05, margin: "0px 0px -40px 0px" });
 
   return (
     <motion.div
@@ -36,7 +36,7 @@ export default function FadeContent({
       animate={
         inView
           ? { opacity: 1, y: 0, filter: "blur(0px)" }
-          : undefined
+          : { opacity: 0, y, filter: blur ? "blur(8px)" : "blur(0px)" }
       }
       transition={{
         duration,
