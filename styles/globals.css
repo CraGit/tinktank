@@ -14,10 +14,11 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
   }
 
   body {
-    @apply bg-white text-neutral-900 antialiased selection:bg-brand/15 selection:text-brand-900;
+    @apply overflow-x-hidden bg-white text-neutral-900 antialiased selection:bg-brand/15 selection:text-brand-900;
   }
 
   details > summary {
